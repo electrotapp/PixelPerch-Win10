@@ -4,6 +4,16 @@
 
 # PixelPerch
 
+> **This is a fork for Windows 10.** It takes
+> [PixelPerch by Rover1218](https://github.com/Rover1218/PixelPerch) and makes it
+> run on Windows 10 (version 1809 and newer) as well as Windows 11. On Windows
+> 10 the icons now show properly instead of empty boxes, and the installer no
+> longer turns you away. On Windows 11 nothing changes, so existing users can
+> keep updating as before. Download the Windows 10 build from
+> [this fork's releases](https://github.com/electrotapp/PixelPerch-Win10/releases).
+> The Microsoft Store still lists the original Windows 11 app; use the download
+> below for Windows 10.
+
 **A Dynamic Island and a glass dock for Windows 10 and 11. One small file, written in Rust.**
 
 [![Latest release](https://img.shields.io/github/v/release/electrotapp/PixelPerch-Win10)](https://github.com/electrotapp/PixelPerch-Win10/releases/latest)
@@ -15,16 +25,6 @@
 ![The island opens with music, a reminder is typed, a file is dropped on the shelf, and the pointer goes along the dock](docs/pictures/film.webp)
 
 </div>
-
-> **This is a fork for Windows 10.** It takes
-> [PixelPerch by Rover1218](https://github.com/Rover1218/PixelPerch) and makes it
-> run on Windows 10 (version 1809 and newer) as well as Windows 11. On Windows
-> 10 the icons now show properly instead of empty boxes, and the installer no
-> longer turns you away. On Windows 11 nothing changes, so existing users can
-> keep updating as before. Download the Windows 10 build from
-> [this fork's releases](https://github.com/electrotapp/PixelPerch-Win10/releases).
-> The Microsoft Store still lists the original Windows 11 app; use the download
-> above for Windows 10.
 
 PixelPerch sits at the top of your screen as a small pill with the time. Point
 at it and it opens: music, search, clipboard history, notes, reminders, quick
