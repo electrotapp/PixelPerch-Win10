@@ -4,19 +4,27 @@
 
 # PixelPerch
 
-**A Dynamic Island and a glass dock for Windows 11. One small file, written in Rust.**
+**A Dynamic Island and a glass dock for Windows 10 and 11. One small file, written in Rust.**
 
-[![Latest release](https://img.shields.io/github/v/release/Rover1218/PixelPerch)](https://github.com/Rover1218/PixelPerch/releases/latest)
+[![Latest release](https://img.shields.io/github/v/release/electrotapp/PixelPerch-Win10)](https://github.com/electrotapp/PixelPerch-Win10/releases/latest)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
-![Windows 11](https://img.shields.io/badge/Windows-11-0078D4)
+![Windows 10 and 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4)
 
-<a href="https://apps.microsoft.com/detail/9P2959VB9726"><img src="https://get.microsoft.com/images/en-us%20dark.svg" width="220" alt="Get it from Microsoft"></a>
-
-### [⬇ Download PixelPerch-Setup.exe](https://github.com/Rover1218/PixelPerch/releases/latest/download/PixelPerch-Setup.exe)
+### [⬇ Download PixelPerch-Setup.exe](https://github.com/electrotapp/PixelPerch-Win10/releases/latest/download/PixelPerch-Setup.exe)
 
 ![The island opens with music, a reminder is typed, a file is dropped on the shelf, and the pointer goes along the dock](docs/pictures/film.webp)
 
 </div>
+
+> **This is a fork for Windows 10.** It takes
+> [PixelPerch by Rover1218](https://github.com/Rover1218/PixelPerch) and makes it
+> run on Windows 10 (version 1809 and newer) as well as Windows 11. On Windows
+> 10 the icons now show properly instead of empty boxes, and the installer no
+> longer turns you away. On Windows 11 nothing changes, so existing users can
+> keep updating as before. Download the Windows 10 build from
+> [this fork's releases](https://github.com/electrotapp/PixelPerch-Win10/releases).
+> The Microsoft Store still lists the original Windows 11 app; use the download
+> above for Windows 10.
 
 PixelPerch sits at the top of your screen as a small pill with the time. Point
 at it and it opens: music, search, clipboard history, notes, reminders, quick
@@ -40,7 +48,7 @@ settings and more. If you like, it also replaces the taskbar with a glass dock.
 
 ## Install
 
-You need Windows 11. There are two ways, and both are free. Pick one, not both:
+You need Windows 10 version 1809 or newer, or Windows 11. There are two ways, and both are free. Pick one, not both:
 only one copy runs at a time, and each has its own settings.
 
 ### From the Microsoft Store
@@ -52,7 +60,7 @@ it up to date.
 ### With the setup file
 
 1. Download
-   [PixelPerch-Setup.exe](https://github.com/Rover1218/PixelPerch/releases/latest/download/PixelPerch-Setup.exe)
+    [PixelPerch-Setup.exe](https://github.com/electrotapp/PixelPerch-Win10/releases/latest/download/PixelPerch-Setup.exe)
    and open it.
 2. Windows may say "Windows protected your PC", because the file isn't signed
    with a paid certificate. Click **More info**, then **Run anyway**.

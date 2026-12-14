@@ -43,8 +43,9 @@ const STYLE: WINDOW_STYLE = WINDOW_STYLE(WS_OVERLAPPED.0 | WS_CAPTION.0 | WS_SYS
 const WM_DONE: u32 = WM_APP + 1;
 /// Close the window (once nothing of it is running any more).
 const WM_LEAVE: u32 = WM_APP + 2;
-/// The first Windows 11.
-const WINDOWS_11: u32 = 22000;
+/// Windows 10 version 1809: the first with the composition and notification
+/// APIs the app uses.
+const WINDOWS_10: u32 = 17763;
 const WHITE: Rgba = Rgba(0xFF, 0xFF, 0xFF, 0xFF);
 const INK: Rgba = Rgba(0x10, 0x10, 0x12, 0xFF);
 
@@ -65,8 +66,8 @@ pub enum Page {
 
 impl Page {
     pub fn install() -> Page {
-        if build() < WINDOWS_11 {
-            return Page::Trouble(tr("PixelPerch needs Windows 11.").into());
+        if build() < WINDOWS_10 {
+            return Page::Trouble(tr("Not supported on this Windows build").into());
         }
         Page::Install { dir: install::default_dir(), notifications: true }
     }

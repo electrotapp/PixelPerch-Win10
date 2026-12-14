@@ -5,6 +5,7 @@
 
 use std::cell::RefCell;
 use std::collections::HashMap;
+use std::sync::OnceLock;
 
 use windows::Foundation::Numerics::{Matrix3x2, Vector2};
 use windows::UI::Composition::CompositionDrawingSurface;
@@ -25,7 +26,7 @@ use windows::Win32::Graphics::DirectWrite::{
 };
 use windows::Win32::System::WinRT::Composition::ICompositionDrawingSurfaceInterop;
 use windows::Win32::UI::Shell::SHCreateMemStream;
-use windows::core::{HSTRING, Interface, Result, w};
+use windows::core::{HSTRING, Interface, PCWSTR, Result, w};
 
 use crate::config::{Rgba, Theme};
 use crate::i18n::Lang;
@@ -80,6 +81,39 @@ fn d2d_color(c: Rgba) -> D2D1_COLOR_F {
 
 fn d2d_rect(r: RectF) -> D2D_RECT_F {
     D2D_RECT_F { left: r.x, top: r.y, right: r.x + r.w, bottom: r.y + r.h }
+}
+
+/// Whether DirectWrite knows `family`.
+fn installed(dwrite: &IDWriteFactory, family: &str) -> bool {
+    let mut collection = None;
+    if unsafe { dwrite.GetSystemFontCollection(&mut collection, false) }.is_err() {
+        return false;
+    }
+    let Some(collection) = collection else { return false };
+    let (mut index, mut exists) = (0, windows::core::BOOL(0));
+    unsafe { collection.FindFamilyName(&HSTRING::from(family), &mut index, &mut exists) }.is_ok() && exists.as_bool()
+}
+
+/// Windows 11 has Segoe Fluent Icons; Windows 10 only Segoe MDL2 Assets.
+fn fluent_icons(dwrite: &IDWriteFactory) -> bool {
+    static FLUENT: OnceLock<bool> = OnceLock::new();
+    *FLUENT.get_or_init(|| installed(dwrite, "Segoe Fluent Icons"))
+}
+
+fn icon_family(dwrite: &IDWriteFactory) -> PCWSTR {
+    if fluent_icons(dwrite) { w!("Segoe Fluent Icons") } else { w!("Segoe MDL2 Assets") }
+}
+
+/// The glyphs Segoe MDL2 Assets has no form of, and its own for them.
+fn icon_glyph(glyph: char, fluent: bool) -> char {
+    if fluent {
+        return glyph;
+    }
+    match glyph {
+        '\u{E7C2}' => '\u{E71D}', // All Apps
+        '\u{E733}' => '\u{F140}', // Blocked: a circle with a slash
+        _ => glyph,
+    }
 }
 
 pub struct Painter<'a> {
@@ -137,7 +171,7 @@ impl Painter<'_> {
         }
         let family = match fam {
             Family::Text => w!("Segoe UI Variable Text"),
-            Family::Icon => w!("Segoe Fluent Icons"),
+            Family::Icon => icon_family(self.dwrite),
             Family::Mono => w!("Consolas"),
         };
         unsafe {
@@ -249,8 +283,9 @@ impl Painter<'_> {
         unsafe { self.ctx.DrawTextLayout(Vector2 { x, y }, lines, &self.brush, D2D1_DRAW_TEXT_OPTIONS_ENABLE_COLOR_FONT) }
     }
 
-    /// A Segoe Fluent Icons glyph centred in `r`.
+    /// An icon glyph centred in `r`.
     pub fn icon(&mut self, glyph: char, r: RectF, size: f32, c: Rgba) {
+        let glyph = icon_glyph(glyph, fluent_icons(self.dwrite));
         let mut buf = [0u8; 4];
         self.draw_string(glyph.encode_utf8(&mut buf), r, size, 400, Family::Icon, Align::Center, true, c);
     }
@@ -637,6 +672,15 @@ mod tests {
 
     fn drawn(dev: &ID2D1Device, scale: f32, offset: (i32, i32), f: &dyn Fn(&mut Painter)) -> Vec<u8> {
         shot::drawn(dev, (W, H), scale, offset, Rgba(0, 0, 0, 0), f)
+    }
+
+    #[test]
+    fn windows_10_gets_its_own_glyphs() {
+        assert_eq!(icon_glyph('\u{E7C2}', false), '\u{E71D}');
+        assert_eq!(icon_glyph('\u{E733}', false), '\u{F140}');
+        assert_eq!(icon_glyph('\u{E7C2}', true), '\u{E7C2}');
+        assert_eq!(icon_glyph('\u{E733}', true), '\u{E733}');
+        assert_eq!(icon_glyph('\u{E713}', false), '\u{E713}');
     }
 
     #[test]
